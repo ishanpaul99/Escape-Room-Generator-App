@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape Room Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="escape-room-gen-logo.png">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <header class="navbar" id="top">
+    <div class="brand">
+      <img src="escape-room-gen-logo.png" alt="logo" width="50px">
+      <div>
+        <p class="brand-name">Escape Room Generator</p>
+        <p class="brand-tag">Mystery puzzle experience</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#room">Room</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy glass-card">
+        <span class="eyebrow">Puzzle Adventure</span>
+        <h1>Can You Escape?</h1>
+        <p>Solve clues, unlock secrets, and find your way out.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="enterRoomBtn">Enter Room</button>
+          <button class="btn secondary" id="hintButton">Need a Hint?</button>
+        </div>
+      </div>
+      <div class="hero-scene glass-card">
+        <div class="scene-layer layer-back"></div>
+        <div class="scene-layer layer-middle"></div>
+        <div class="scene-note">A locked chest waits in the shadows.</div>
+      </div>
+    </section>
+
+    <section class="game-section" id="room">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Escape Challenge</span>
+          <h2>Room Generator</h2>
+        </div>
+        <button class="btn generate" id="generateRoomBtn">🎲 Generate New Room</button>
+      </div>
+
+      <div class="grid-layout">
+        <article class="room-card glass-card">
+          <div class="room-top">
+            <div>
+              <p class="label">Room Name</p>
+              <h3 id="roomName">Forgotten Library</h3>
+            </div>
+            <span class="pill" id="roomDifficulty">Medium</span>
+          </div>
+          <div class="status-panel">
+            <div>
+              <p class="label">Progress</p>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+            <div>
+              <p class="label">Room Status</p>
+              <p class="status-text" id="roomStatus">Awaiting challenge</p>
+            </div>
+          </div>
+          <div class="room-details">
+            <div class="detail-block">
+              <p class="small-label">Code</p>
+              <p class="detail" id="roomCode">5732</p>
+            </div>
+            <div class="detail-block">
+              <p class="small-label">Hidden Object</p>
+              <p class="detail" id="hiddenObject">Silver Key</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="clue-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Clue System</span>
+            <p>Reveal clues to unlock the hidden code.</p>
+          </div>
+          <div class="clue-list">
+            <div class="clue-item" id="clue1Block">
+              <button class="btn clue-btn" data-clue="1">Reveal Clue 1</button>
+              <p class="clue-text hidden" id="clue1Text"></p>
+            </div>
+            <div class="clue-item" id="clue2Block">
+              <button class="btn clue-btn" data-clue="2">Reveal Clue 2</button>
+              <p class="clue-text hidden" id="clue2Text"></p>
+            </div>
+            <div class="clue-item" id="clue3Block">
+              <button class="btn clue-btn" data-clue="3">Reveal Clue 3</button>
+              <p class="clue-text hidden" id="clue3Text"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="puzzle-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Code Puzzle</span>
+            <p>Enter the 4-digit code to unlock the box.</p>
+          </div>
+          <div class="puzzle-inputs">
+            <input type="text" id="codeInput" maxlength="4" placeholder="Enter 4-digit code" />
+            <button class="btn primary" id="unlockBtn">Unlock</button>
+          </div>
+          <p class="feedback" id="unlockFeedback">Ready when you are.</p>
+          <div class="hint-box hidden" id="hintBox"></div>
+        </article>
+
+        <article class="inventory-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Inventory</span>
+            <p>Collected items appear here.</p>
+          </div>
+          <ul class="inventory-list" id="inventoryList">
+            <li class="inventory-empty">No items yet. Solve the room to collect artifacts.</li>
+          </ul>
+        </article>
+
+        <article class="objective-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Escape Objective</span>
+            <p>Reveal clues, find the item, and unlock the final door.</p>
+          </div>
+          <ul class="objective-list">
+            <li id="objective1">Reveal 3 clues</li>
+            <li id="objective2">Find the hidden item</li>
+            <li id="objective3">Unlock the final door</li>
+          </ul>
+          <button class="btn escape" id="escapeBtn">🚪 Escape Room</button>
+        </article>
+
+        <article class="stats-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Statistics</span>
+            <p>Track your progress across rooms.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <p class="stat-value" id="roomsGenerated">0</p>
+              <p class="stat-label">Rooms Generated</p>
+            </div>
+            <div class="stat-item">
+              <p class="stat-value" id="roomsEscaped">0</p>
+              <p class="stat-label">Rooms Escaped</p>
+            </div>
+            <div class="stat-item">
+              <p class="stat-value" id="successRate">0%</p>
+              <p class="stat-label">Success Rate</p>
+            </div>
+            <div class="stat-item">
+              <p class="stat-value" id="activeDifficulty">Medium</p>
+              <p class="stat-label">Current Difficulty</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="history-panel glass-card">
+          <div class="panel-header">
+            <span class="eyebrow">Room History</span>
+            <p>Completed escape rooms are saved locally.</p>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-card glass-card">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>What is Escape Room Generator?</h2>
+          <p>Escape Room Generator creates unique puzzle rooms filled with clues, hidden objects, and challenges that test observation and logic.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <h3>Unique Rooms</h3>
+            <p>Each room is crafted with a different theme, clues, and secrets.</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Immersive Logic</h3>
+            <p>Hints guide you without giving away the answer.</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Replay Value</h3>
+            <p>Generate new rooms and try again to escape faster.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Every clue matters. &copy; <span id="currentYear"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
